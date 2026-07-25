@@ -14,5 +14,7 @@ func ControlGroup() {
 		panic(err)
 	}
 	os.WriteFile(filepath.Join(path, "pids.max"), []byte("20"), 0644)
+	os.WriteFile(filepath.Join(path, "memory.max"), []byte(strconv.Itoa(100 * 1024 * 1024)), 0644)
+	os.WriteFile(filepath.Join(path, "cpu.max"), []byte("20000 100000"), 0644)
 	os.WriteFile(filepath.Join(path, "cgroup.procs"), []byte(strconv.Itoa(os.Getpid())), 0644)
 }
