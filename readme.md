@@ -68,25 +68,25 @@ sudo ./tiny_runc run /bin/bash
 ### control flow (`run` → `child` re-exec)
 
 ```text
-┌──────────── parent (run) ────────────┐
-│  clone UTS/PID/MNT/NET namespaces    │
-│  start child via /proc/self/exe      │
-│  create bridge + veth                │
-│  move veth peer into child netns     │
-│  signal child over a pipe            │
-│  wait                                │
-└─────────────────┬────────────────────┘
-                  │ pipe (veth name)
-                  ▼
-┌──────────── child ───────────────────┐
-│  configure eth0 + default route      │
-│  apply cgroup pids limit             │
-│  set hostname                        │
-│  pivot_root into ./rootfs            │
-│  mount proc / devpts, write DNS      │
-│  drop capabilities                   │
-│  exec user command                   │
-└──────────────────────────────────────┘
+──────────── parent (run) ────────────
+  clone UTS/PID/MNT/NET namespaces    
+  start child via /proc/self/exe      
+  create bridge + veth                
+  move veth peer into child netns     
+  signal child over a pipe            
+  wait                                
+─────────────────┬────────────────────
+                 │ 
+                 ▼
+──────────── child ───────────────────
+  configure eth0 + default route      
+  apply cgroup pids limit             
+  set hostname                        
+  pivot_root into ./rootfs            
+  mount proc / devpts, write DNS      
+  drop capabilities                   
+  exec user command                   
+──────────────────────────────────────
 ```
 
 The parent can't finish host-side networking after a blocking `Run()`, so it uses `Start()` with a pipe so the child waits until the veth has been moved into its network namespace.
