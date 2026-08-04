@@ -193,7 +193,7 @@ Before `exec`, the runtime drops `CAP_SYS_ADMIN` and `CAP_SYS_MODULE` from the b
 - [Liz Rice — Containers From Scratch](https://www.youtube.com/watch?v=8fi7uSYlOdc)
 - [OCI Runtime Spec](https://github.com/opencontainers/runtime-spec)
 - [runc](https://github.com/opencontainers/runc)
-- `man 7 namespaces`, `man 7 cgroups`, `man 2 pivot_root`, `man 2 `
+- `man 7 namespaces`, `man 7 cgroups`, `man 2 pivot_root`, 
 
 ## License
 
